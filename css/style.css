@@ -1,0 +1,606 @@
+:root {
+  --primary: #000000;
+  --secondary: #ffffff;
+  --accent: #cd5d86;
+  --accent-soft: #ffe6ec;
+  --text: #111111;
+  --muted-text: #666666;
+  --radius: 16px;
+  --transition: 0.3s ease;
+  --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+  background-color: #fafafa;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.logo-text {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+
+.logo-text span {
+  color: var(--accent);
+}
+
+.main-nav .nav-link,
+.mobile-nav .nav-link {
+  font-weight: 500;
+  color: var(--muted-text);
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.main-nav .nav-link::after,
+.mobile-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width var(--transition);
+}
+
+.main-nav .nav-link:hover::after,
+.mobile-nav .nav-link:hover::after,
+.main-nav .nav-link.active::after {
+  width: 100%;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem 1rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.hero-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.hero-text span {
+  color: var(--accent);
+}
+
+.hero-image-wrapper {
+  flex: 1;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-image {
+  border-radius: 32px;
+  box-shadow: var(--shadow-soft);
+  object-fit: cover;
+}
+
+.section-title {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.feature-card {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #ffffff, var(--accent-soft));
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.site-footer {
+  padding: 1.5rem 0;
+  border-top: 1px solid #eeeeee;
+  background-color: #ffffff;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--muted-text);
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Product cards */
+
+.product-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+  height: 220px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.product-body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.product-category {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted-text);
+}
+
+.product-name {
+  font-weight: 600;
+}
+
+.product-price {
+  font-weight: 500;
+}
+
+.product-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search-wrapper input {
+  min-width: 260px;
+}
+
+/* Gallery */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background-color: #f0f0f0;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+  color: #ffffff;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0.75rem 0.9rem;
+  opacity: 0;
+  transition: opacity var(--transition);
+  font-size: 0.9rem;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-filters .btn.active {
+  background-color: var(--primary);
+  color: var(--secondary);
+}
+
+/* Contact */
+
+.contact-card,
+.admin-card {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background-color: #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+
+.opening-table tbody tr:nth-child(odd) {
+  background-color: #faf5ff;
+}
+
+/* Password strength */
+
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.password-strength .strength-bar {
+  flex: 0 0 90px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #e0e0e0;
+  position: relative;
+  overflow: hidden;
+}
+
+.password-strength .strength-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: linear-gradient(90deg, #f97373, #facc15, #22c55e);
+  transition: width var(--transition);
+}
+
+.password-strength[data-level="1"] .strength-bar::after {
+  width: 33%;
+}
+
+.password-strength[data-level="2"] .strength-bar::after {
+  width: 66%;
+}
+
+.password-strength[data-level="3"] .strength-bar::after {
+  width: 100%;
+}
+
+/* Admin table */
+
+#adminTable tbody tr {
+  transition: background-color var(--transition);
+}
+
+#adminTable tbody tr.removing {
+  background-color: #ffe4e6 !important;
+}
+
+/* nth-child example (just to satisfy requirement) */
+
+#homeBestSellers .col-md-4:nth-child(2) .product-card {
+  border: 2px solid var(--accent);
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+  .hero-section {
+    text-align: center;
+  }
+  .hero-image-wrapper {
+    max-width: 360px;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .search-wrapper input {
+    min-width: 100%;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .site-footer {
+    text-align: center;
+  }
+  .site-footer .container {
+    flex-direction: column !important;
+  }
+}
+
+/* Simple absolute positioning example */
+
+.badge {
+  position: relative;
+  overflow: visible;
+}
+
+.badge::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  transform: translateY(-50%);
+}
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.strength-bar {
+  width: 0%;
+  height: 5px;
+  background-color: #e1e1e1;
+  border-radius: 3px;
+}
+
+.strength-text {
+  font-size: 0.9rem;
+  color: #999;
+}
+/* Light Theme (default) */
+:root {
+  --primary-bg: #fff;
+  --primary-text: #655b5b;
+  --accent-color: #e91e63; /* Розовый акцент */
+  --link-color: #007bff;  /* Синий для ссылок */
+  --card-bg: #fff;        /* Фон для карточек */
+  --card-border: #f7c4d8; /* Розовая рамка для карточек */
+  --card-shadow: rgba(119, 106, 106, 0.08); /* Тень для карточек */
+  --button-bg: #6200ea;   /* Кнопки */
+  --button-text: #fff;    /* Текст кнопок */
+  --footer-text: #333;    /* Цвет текста в футере */
+  --paragraph-text: #605656; /* Цвет текста для параграфов */
+}
+
+/* Dark Theme */
+body.dark-mode {
+  --primary-bg: #907676; /* Темный фон */
+  --primary-text: #fff;   /* Светлый текст */
+  --accent-color: #ff4081; /* Светлый акцент */
+  --link-color: #a3c1ca;  /* Синий для ссылок */
+  --card-bg: #1f1f1f;     /* Темный фон для карточек */
+  --card-border: #444;    /* Темная рамка для карточек */
+  --card-shadow: rgba(132, 107, 107, 0.3); /* Тень для карточек */
+  --button-bg: #ce74ba;   /* Светло-фиолетовый для кнопок */
+  --button-text: #877676;    /* Текст кнопок */
+  --footer-text: #ddd;    /* Светлый текст в футере */
+  --paragraph-text: #f6caca; /* Светлый текст для параграфов в темной теме */
+}
+
+body {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  font-family: "Poppins", system-ui, sans-serif;
+  transition: background-color 0.3s, color 0.3s; /* Плавное изменение */
+}
+
+a {
+  color: var(--link-color);
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+button {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: var(--accent-color);
+}
+
+input, select, textarea {
+  background-color: var(--card-bg);
+  color: var(--primary-text);
+  border: 1px solid var(--card-border);
+  padding: 0.5rem;
+  border-radius: 5px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+/* Стиль для карточек продуктов на главной странице */
+.product-card {
+  border-radius: 16px;
+  padding: 15px;
+  background-color: var(--card-bg);
+  border: 2px solid var(--card-border); /* Розовая рамка для карточек */
+  box-shadow: 0 6px 20px var(--card-shadow); /* Тень для карточек */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* Заголовки и основное содержание */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary-text);
+}
+
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.text-muted {
+  color: var(--primary-text);
+}
+
+/* Применение для темной темы */
+body.dark-mode .product-card {
+  background-color: #333;
+  border: 2px solid var(--card-border);
+}
+
+body.dark-mode button {
+  background-color: var(--button-bg);
+}
+
+body.dark-mode a {
+  color: var(--link-color);
+}
+
+body.dark-mode button:hover {
+  background-color: var(--accent-color);
+}
+
+/* Футер */
+.site-footer {
+  background-color: var(--primary-bg);
+  color: var(--footer-text);
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.site-footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.site-footer a {
+  color: var(--footer-text);
+}
+
+.site-footer a:hover {
+  color: var(--accent-color);
+}
+
+/* Параграфы */
+p {
+  color: var(--paragraph-text); /* Цвет текста параграфов */
+}
+
+body.dark-mode p {
+  color: var(--paragraph-text); /* Светлый текст для параграфов в темной теме */
+}
+
+/* BEAUTIFUL PRODUCT CARDS FOR HOMEPAGE */
+.product-card {
+  border-radius: 16px;
+  padding: 15px;
+  background-color: #ffffff;
+  border: 2px solid #f7c4d8; /* мягкая розовая рамка */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* PERFECT IMAGE SIZE */
+.product-card img {
+  width: 100%;
+  height: 270px; /* одинаковая высота */
+  object-fit: contain; /* ФОТО ВИДНО ПОЛНОСТЬЮ */
+  background-color: #fff5fa; /* нежный розовый фон */
+  border-radius: 12px;
+  padding: 10px; /* внутренний отступ для красоты */
+}
+/* Скрыть меню на мобильных устройствах */
+#mobileMenu {
+    display: none;
+    position: absolute;
+    top: 60px; /* или где у вас расположено меню */
+    left: 0;
+    background-color: #fff;
+    width: 100%;
+    padding: 15px;
+}
+
+/* Стили для мобильного меню при открытии */
+#mobileMenu.show {
+    display: block;
+}

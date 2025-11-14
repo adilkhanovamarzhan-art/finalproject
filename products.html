@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ensulu Beauty - Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header shadow-sm">
+  <div class="container d-flex align-items-center justify-content-between gap-3">
+    <a href="index.html" class="logo-text text-decoration-none">
+      Ensulu <span>Beauty</span>
+    </a>
+    <nav class="main-nav d-none d-md-flex align-items-center gap-3">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="cart.html" class="nav-link">Cart</a>
+      <a href="admin.html" class="nav-link">Admin</a>
+    </nav>
+    <button id="menuToggle" class="btn btn-outline-dark d-md-none" aria-label="Toggle navigation">
+      ☰
+    </button>
+    <button id="themeToggle" class="btn btn-outline-dark">Light/Dark Mode</button>
+  </div>
+  <nav id="mobileMenu" class="mobile-nav d-md-none" >
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="products.html" class="nav-link">Products</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="cart.html" class="nav-link">Cart</a>
+    <a href="admin.html" class="nav-link">Admin</a>
+  </nav>
+</header>
+<main class="py-5">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+      <div>
+        <h1 class="section-title mb-1">All Products</h1>
+        <p class="text-muted mb-0">Search and explore our soft-toned cosmetics collection.</p>
+      </div>
+      <div class="search-wrapper">
+        <label for="productSearch" class="form-label mb-1">Search products</label>
+        <input type="text" id="productSearch" class="form-control" placeholder="Type product name..." />
+      </div>
+    </div>
+
+    <div class="row g-4" id="productGrid">
+      <!-- Product cards injected by JS -->
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="productModalLabel">Product Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modalProductImage" src="" alt="" class="img-fluid rounded mb-3" />
+          <h3 id="modalProductName"></h3>
+          <p class="text-muted" id="modalProductCategory"></p>
+          <p id="modalProductDescription"></p>
+          <p class="fw-semibold" id="modalProductPrice"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-dark">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer mt-5">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+    <p class="mb-0">&copy; <span id="year"></span> Ensulu Beauty. All rights reserved.</p>
+    <div class="footer-links d-flex gap-3">
+      <a href="mailto:info@ensulubeauty.com">info@ensulubeauty.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+<button id="backTop" class="back-to-top btn btn-dark rounded-circle">↑</button>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
